@@ -24,7 +24,7 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!/bin/bash\n# Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.\n# Runs again on \"Reinstall\" to update. The access key, certificate, remote-config.json and badges stay.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}\"\nBRANCH=\"${GITHUB_BRANCH:-main}\"\nSRC=/tmp/phasmo-src\n\necho \"Downloading ${REPO} (${BRANCH})\"\nrm -rf \"$SRC\" && mkdir -p \"$SRC\"\ncurl -fsSL \"https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz\" | tar -xz -C \"$SRC\" --strip-components=1\n\necho \"Building the server\"\nexport DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1\ndotnet publish \"$SRC/server/PhasmoServer.csproj\" -c Release -o \"$SRC/out\"\n\nrm -rf /mnt/server/app\nmkdir -p /mnt/server\nmv \"$SRC/out\" /mnt/server/app\ncp \"$SRC/remote-config.json\" /mnt/server/app/remote-config.json\nrm -rf \"$SRC\"\n\necho \"Installed. The join code is shown in the console after the server starts.\"\n",
+            "script": "#!/bin/bash\n# Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.\n# Runs again on \"Reinstall\" to update. The access key, certificate, remote-config.json, badges and cloud-code/ stay.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}\"\nBRANCH=\"${GITHUB_BRANCH:-main}\"\nSRC=/tmp/phasmo-src\n\necho \"Downloading ${REPO} (${BRANCH})\"\nrm -rf \"$SRC\" && mkdir -p \"$SRC\"\ncurl -fsSL \"https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz\" | tar -xz -C \"$SRC\" --strip-components=1\n\necho \"Building the server\"\nexport DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1\ndotnet publish \"$SRC/server/PhasmoServer.csproj\" -c Release -o \"$SRC/out\"\n\nrm -rf /mnt/server/app\nmkdir -p /mnt/server\nmv \"$SRC/out\" /mnt/server/app\ncp \"$SRC/remote-config.json\" /mnt/server/app/remote-config.json\nrm -rf \"$SRC\"\n\necho \"Installed. The join code is shown in the console after the server starts.\"\n",
             "container": "mcr.microsoft.com/dotnet/sdk:10.0",
             "entrypoint": "bash"
         }
@@ -46,7 +46,7 @@
         },
         {
             "name": "Data folder",
-            "description": "Holds the access key, certificate, remote-config.json and badges.json.",
+            "description": "Holds the access key, certificate, remote-config.json, badges and the cloud-code/ answer files.",
             "env_variable": "DATA_DIR",
             "default_value": "/home/container",
             "user_viewable": false,

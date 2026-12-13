@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.
-# Runs again on "Reinstall" to update. The access key, certificate, remote-config.json and badges stay.
+# Runs again on "Reinstall" to update. The access key, certificate, remote-config.json, badges and cloud-code/ stay.
 set -euo pipefail
 
 REPO="${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}"

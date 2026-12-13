@@ -21,6 +21,7 @@ builder.WebHost.ConfigureKestrel(k =>
 builder.Services.AddSingleton(config);
 builder.Services.AddSingleton<PhotonServer>();
 builder.Services.AddSingleton<BadgeStore>();
+builder.Services.AddSingleton<CloudCodeFiles>();
 
 // One module per online service the game uses. To support another call, add or extend a module.
 builder.Services.AddSingleton<IServiceModule, AuthModule>();
@@ -51,6 +52,7 @@ app.Map("/{host}/{**path}", async (HttpContext http, string host, string? path) 
 });
 
 RemoteConfigModule.CreateFile();
+app.Services.GetRequiredService<CloudCodeFiles>(); // copies the default answer files into the data folder
 await app.StartAsync();
 app.Logger.LogInformation("Join code: {JoinCode}", config.JoinCode);
 app.Logger.LogInformation("Server ready");

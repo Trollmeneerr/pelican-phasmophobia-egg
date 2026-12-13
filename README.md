@@ -15,8 +15,8 @@ not part of this repository.
 4. Start it. The join code is in the console after each start. Don't share it with people you don't trust: it holds the
    access key.
 
-**Updating:** reinstall the server. Only `app/` is replaced; the access key, certificate, `remote-config.json` and
-`badges.json` stay. To build a fork, change **Source repository** and **Source branch** in the egg's variables.
+**Updating:** reinstall the server. Only `app/` is replaced; the access key, certificate, `remote-config.json`,
+`badges.json`, `badge-unlocks.json` and `cloud-code/` stay. To build a fork, change **Source repository** and **Source branch** in the egg's variables.
 
 ## Files in the server's folder
 
@@ -26,8 +26,19 @@ not part of this repository.
   at once. The [Phasmophobia Config plugin](https://github.com/Trollmeneerr/pelican-phasmophobia-config) edits it from the
   panel.
 - `badges.json`: badges players earned on this server. They never reach an official account.
-- `badge-unlocks.json` (optional): `{"allPlayers": true, "badges": ["..."]}` gives every player the listed badges plus
-  every badge anyone earned here. Read again whenever it changes.
+- `badge-unlocks.json`: created switched off (`"allPlayers": false`) with every badge name known from the official
+  service. Set `"allPlayers": true` to give every player the listed badges plus every badge anyone earned here. Read
+  again whenever it changes.
+- `cloud-code/<Module>/<Function>.json`: what the game gets as `output` for that Cloud Code call. Paste a response
+  captured from the official service here (only the part inside `"output"`) and it is used at once, no restart or
+  rebuild. A file that doesn't parse is ignored (with a warning) and the built-in answer is used. Shipped:
+  - `SeasonalEventModule/GetEventProgress.json`: the Holiday 2026 event as the official service sends it (tasks 100,
+    101 and 200, trophy stages 100/800/1800/3300, ends 2027-01-05). Change `communityScore`, the tasks' `progress` and
+    `endDate` to move the event along. Player scores and claimed rewards stay 0: rewards aren't handed out.
+  - `PlayerModule/GetPlayerCosmetics.json`: `{"items": []}`. Not yet checked against an official response.
+
+  `GetPlayerBadges` and `SetChallengeTrophy` keep state per player and can't be replaced by a file. Default files are
+  only created when missing, so edits survive updates; delete a file to get the newest default after an update.
 
 ## Without Pelican
 
@@ -39,6 +50,8 @@ docker logs <container> | grep "Join code"
 
 ## Development
 
-- `server/`: the server (.NET 10). Calls it doesn't know are logged as `UNHANDLED`; add an answer to a module in
-  `server/Services/Modules.cs`, or write a new `IServiceModule` and register it in `Program.cs`.
+- `server/`: the server (.NET 10). Calls it doesn't know are logged as `UNHANDLED`. For a Cloud Code call, a file in
+  `cloud-code/` is enough (ship it as a default in `server/Defaults/cloud-code/`); otherwise add an answer to a module
+  in `server/Services/Modules.cs`, or write a new `IServiceModule` and register it in `Program.cs`.
+- `docs/client-mod.md`: what the client mod has to do to talk to this server.
 - `smoketest/smoketest.py <join code>`: two-player protocol test.

@@ -6,4 +6,8 @@
 		<RootNamespace>PhasmoServer</RootNamespace>
 		<InvariantGlobalization>true</InvariantGlobalization>
 	</PropertyGroup>
+	<ItemGroup>
+		<!-- Default answers, copied into the data folder on first start (see CloudCodeFiles). -->
+		<None Include="Defaults/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

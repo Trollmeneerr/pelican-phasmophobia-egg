@@ -340,8 +340,12 @@ def check_services(host, key, fingerprint):
         assert request(player + "SetChallengeTrophy", {"params": {"eventName": badge}}, token=first["idToken"])[1]["output"] is True
     assert request(player + "GetPlayerBadges", mine)[1]["output"] == ["SmokeTest"]
     assert request(player + "GetPlayerBadges", {"params": {"unityID": "someone-else"}})[1]["output"] == []
+    event = request("/cloud-code.services.api.unity.com/v1/projects/x/modules/SeasonalEventModule/GetEventProgress", {})[1]["output"]["progress"]
+    assert [t["id"] for t in event["tasks"]] == [100, 101, 200] and event["trophyStages"] == [100, 800, 1800, 3300], event
+    assert event["claimedRewards"] == [] and event["playerHolidayScore"] == 0
+    assert isinstance(request(player + "GetPlayerCosmetics", mine)[1]["output"]["items"], list)
     assert request("/unknown.example/anything")[0] == 404
-    print("ok  HTTPS services: pinned certificate, access key, login, config, cloud code, badges")
+    print("ok  HTTPS services: pinned certificate, access key, login, config, cloud code, badges, event, cosmetics")
 
 
 if __name__ == "__main__":

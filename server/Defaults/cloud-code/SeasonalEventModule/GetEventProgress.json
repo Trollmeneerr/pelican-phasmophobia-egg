@@ -1,0 +1,38 @@
+{
+  "progress": {
+    "claimedRewards": [],
+    "communityScore": 62754291,
+    "endDate": "2027-01-05T23:59:59Z",
+    "playerEasterScore": 0,
+    "playerHalloweenScore": 0,
+    "playerHolidayScore": 0,
+    "tasks": [
+      {
+        "id": 100,
+        "kind": 2,
+        "metadata": { "LeafletSlot": "0", "Percentage": "1" },
+        "progress": 62754291,
+        "subTasks": [],
+        "threshold": 70000000
+      },
+      {
+        "id": 101,
+        "kind": 2,
+        "metadata": { "LeafletSlot": "1", "Percentage": "1", "StartOffset": "70000000" },
+        "progress": 62754291,
+        "subTasks": [],
+        "threshold": 140000000
+      },
+      {
+        "id": 200,
+        "kind": 1,
+        "metadata": { "LeafletSlot": "2", "Percentage": "1" },
+        "progress": 0,
+        "subTasks": [],
+        "threshold": 200
+      }
+    ],
+    "trophyMetadata": { "LeafletSlot": "3", "Percentage": "1" },
+    "trophyStages": [100, 800, 1800, 3300]
+  }
+}

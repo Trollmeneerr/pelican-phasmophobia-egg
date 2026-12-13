@@ -161,18 +161,12 @@ public sealed class RemoteConfigModule : IServiceModule
 }
 
 /// <summary>
-/// Kinetic's Cloud Code functions. Answers are neutral on purpose: no rewards or save changes are handed out.
+/// Kinetic's Cloud Code functions. A file in the data folder's cloud-code/ answers first (see <see cref="CloudCodeFiles"/>),
+/// then the built-in answers below. Those are neutral on purpose: no rewards or save changes are handed out.
 /// Badges earned here are kept by <see cref="BadgeStore"/>; nothing is ever granted on an official account.
 /// </summary>
-public sealed class CloudCodeModule(BadgeStore badges) : IServiceModule
+public sealed class CloudCodeModule(BadgeStore badges, CloudCodeFiles files) : IServiceModule
 {
-    private static readonly object EventProgress = new
-    {
-        tasks = Array.Empty<object>(), claimedRewards = Array.Empty<uint>(), playerEasterScore = 0, playerHalloweenScore = 0,
-        playerHolidayScore = 0, communityScore = 0, trophyStages = Array.Empty<uint>(),
-        trophyMetadata = new Dictionary<string, string>(), endDate = "2030-01-01T00:00:00Z"
-    };
-
     private static readonly object EventScore = new
     {
         taskProgressUpdates = Array.Empty<object>(), claimedRewardsUpdates = Array.Empty<uint>(), responseRewards = Array.Empty<object>(),
@@ -196,7 +190,23 @@ public sealed class CloudCodeModule(BadgeStore badges) : IServiceModule
         ["LegacyProgressionModule/SetLegacyLevel"] = new { savedLevel = false, hasHacked = false },
         ["ModerationModule/ReportPlayer"] = false,
         ["ModerationModule/SelfPlayerReport"] = false,
-        ["SeasonalEventModule/GetEventProgress"] = new { progress = EventProgress },
+        // The layout of the official Holiday 2026 event, in case cloud-code/SeasonalEventModule/GetEventProgress.json is missing.
+        ["SeasonalEventModule/GetEventProgress"] = new
+        {
+            progress = new
+            {
+                claimedRewards = Array.Empty<uint>(), communityScore = 0, endDate = "2027-01-05T23:59:59Z",
+                playerEasterScore = 0, playerHalloweenScore = 0, playerHolidayScore = 0,
+                tasks = new object[]
+                {
+                    EventTask(100, 2, 0, 70000000, new() { ["LeafletSlot"] = "0", ["Percentage"] = "1" }),
+                    EventTask(101, 2, 0, 140000000, new() { ["LeafletSlot"] = "1", ["Percentage"] = "1", ["StartOffset"] = "70000000" }),
+                    EventTask(200, 1, 0, 200, new() { ["LeafletSlot"] = "2", ["Percentage"] = "1" })
+                },
+                trophyMetadata = new Dictionary<string, string> { ["LeafletSlot"] = "3", ["Percentage"] = "1" },
+                trophyStages = new uint[] { 100, 800, 1800, 3300 }
+            }
+        },
         ["SeasonalEventModule/AddSeasonalEventScore"] = EventScore,
         ["SeasonalEventModule/AddEventScores"] = EventScore,
         ["SeasonalEventModule/GetLoginRewards"] = new { rewards = Array.Empty<object>() },
@@ -204,6 +214,9 @@ public sealed class CloudCodeModule(BadgeStore badges) : IServiceModule
         ["TwitchDropsModule/CheckTwitchConnection"] = new { status = 1, clientId = "", twitchUsername = "" },
         ["TwitchDropsModule/GetEntitlements"] = new { status = 1, rewards = Array.Empty<object>() }
     };
+
+    private static object EventTask(uint id, int kind, long progress, long threshold, Dictionary<string, string> metadata) =>
+        new { id, kind, metadata, progress, subTasks = Array.Empty<object>(), threshold };
 
     public string Host => "cloud-code.services.api.unity.com";
 
@@ -215,9 +228,10 @@ public sealed class CloudCodeModule(BadgeStore badges) : IServiceModule
         string function = $"{parts[5]}/{parts[6]}";
         object? output = function switch
         {
+            // These keep state per player, so they can't come from a file.
             "PlayerModule/GetPlayerBadges" => await badges.Get(call),
             "PlayerModule/SetChallengeTrophy" => await badges.Add(call),
-            _ => Outputs.GetValueOrDefault(function)
+            _ => files.Get(parts[5], parts[6]) ?? Outputs.GetValueOrDefault(function)
         };
         return output == null ? null : Results.Json(new { output });
     }
