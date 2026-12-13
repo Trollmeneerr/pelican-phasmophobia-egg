@@ -1,0 +1,102 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
+    "meta": {
+        "version": "PLCN_v1",
+        "update_url": "https://raw.githubusercontent.com/Trollmeneerr/pelican-phasmophobia-egg/main/egg-phasmophobia.json"
+    },
+    "exported_at": "2026-12-13T12:00:00+00:00",
+    "name": "Phasmophobia Private Server",
+    "author": "eengamer37@gmail.com",
+    "uuid": "6f0c1c1e-5a0d-4b57-9d5c-0f7e5b0a7391",
+    "description": "Private Phasmophobia server for modded play. Uses one TCP port: the primary port. The join code is shown in the console. Installing downloads and builds the server from GitHub; reinstall to update.",
+    "tags": [],
+    "features": [],
+    "docker_images": {
+        ".NET 10": "ghcr.io/pelican-eggs/yolks:dotnet_10"
+    },
+    "file_denylist": [],
+    "startup": "dotnet app/PhasmoServer.dll",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \"Server ready\"}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\n# Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.\n# Runs again on \"Reinstall\" to update. The access key, certificate, remote-config.json and badges stay.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}\"\nBRANCH=\"${GITHUB_BRANCH:-main}\"\nSRC=/tmp/phasmo-src\n\necho \"Downloading ${REPO} (${BRANCH})\"\nrm -rf \"$SRC\" && mkdir -p \"$SRC\"\ncurl -fsSL \"https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz\" | tar -xz -C \"$SRC\" --strip-components=1\n\necho \"Building the server\"\nexport DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1\ndotnet publish \"$SRC/server/PhasmoServer.csproj\" -c Release -o \"$SRC/out\"\n\nrm -rf /mnt/server/app\nmkdir -p /mnt/server\nmv \"$SRC/out\" /mnt/server/app\ncp \"$SRC/remote-config.json\" /mnt/server/app/remote-config.json\nrm -rf \"$SRC\"\n\necho \"Installed. The join code is shown in the console after the server starts.\"\n",
+            "container": "mcr.microsoft.com/dotnet/sdk:10.0",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Public address",
+            "description": "The address friends connect to (domain or IP). It goes into the join code.",
+            "env_variable": "PUBLIC_ADDRESS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "string",
+                "max:200"
+            ],
+            "sort": 1
+        },
+        {
+            "name": "Data folder",
+            "description": "Holds the access key, certificate, remote-config.json and badges.json.",
+            "env_variable": "DATA_DIR",
+            "default_value": "/home/container",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string"
+            ],
+            "sort": 2
+        },
+        {
+            "name": "Settings file",
+            "description": "Event and map rotation settings.",
+            "env_variable": "REMOTE_CONFIG",
+            "default_value": "/home/container/remote-config.json",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string"
+            ],
+            "sort": 3
+        },
+        {
+            "name": "Source repository",
+            "description": "GitHub repository (owner/name) the server is built from on install.",
+            "env_variable": "GITHUB_REPO",
+            "default_value": "Trollmeneerr/pelican-phasmophobia-egg",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string",
+                "regex:/^[\\w.-]+\\/[\\w.-]+$/"
+            ],
+            "sort": 4
+        },
+        {
+            "name": "Source branch",
+            "description": "Branch to build. Reinstall the server to update to its latest version.",
+            "env_variable": "GITHUB_BRANCH",
+            "default_value": "main",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string",
+                "max:100"
+            ],
+            "sort": 5
+        }
+    ]
+}

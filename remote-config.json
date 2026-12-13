@@ -1,0 +1,276 @@
+{
+  "configs": {
+    "settings": {
+      "HalloweenStageTwoTargetScore": 40000000,
+      "HolidayStageThreeTargetScore": 60000000,
+      "CurrentEventName": "Holiday",
+      "TwitchDropsStatus": {
+        "Status": 1,
+        "StartDate": "2026-10-08T11:00:00Z",
+        "EndDate": "2026-10-15T22:59:59Z"
+      },
+      "PlayStationCrossPlay": true,
+      "XboxCrossPlay": true,
+      "CurrentEvent": {
+        "DefaultMaxSubmittableScore": 1,
+        "Id": "fa700c2f-f467-48df-a41d-051d1ef227f6",
+        "Name": "Holiday 2026",
+        "Trophy": {
+          "Metadata": {
+            "LeafletSlot": "3",
+            "Percentage": "1"
+          },
+          "TrophyStages": [
+            100,
+            800,
+            1800,
+            3300
+          ],
+          "PersonalScoreKey": "HolidayScore",
+          "TrophyKey": "WintersJestTrophy",
+          "TrophyProgressRequirements": [
+            200
+          ]
+        },
+        "Tasks": [
+          {
+            "Id": 100,
+            "Metadata": {
+              "LeafletSlot": "0",
+              "Percentage": "1"
+            },
+            "Threshold": 70000000,
+            "Name": "Holiday 2026 ID Card",
+            "RequiredCompleted": [],
+            "Rewards": [
+              {
+                "Type": "Badge",
+                "RewardKey": "Holiday26"
+              }
+            ],
+            "Kind": "Community",
+            "Type": "SeasonalEventPoints"
+          },
+          {
+            "Id": 101,
+            "Metadata": {
+              "LeafletSlot": "1",
+              "StartOffset": "70000000",
+              "Percentage": "1"
+            },
+            "Threshold": 140000000,
+            "Name": "Holiday 2026 ID Card Foil and WJ 2026 Charm",
+            "RequiredCompleted": [
+              100
+            ],
+            "Rewards": [
+              {
+                "Type": "Badge",
+                "RewardKey": "Holiday26Foil"
+              },
+              {
+                "Type": "Cosmetic",
+                "RewardKey": "a8017f7b-6540-4099-aaa8-7376cf846cb5"
+              }
+            ],
+            "Kind": "Community",
+            "Type": "SeasonalEventPoints"
+          },
+          {
+            "Id": 200,
+            "Metadata": {
+              "LeafletSlot": "2",
+              "Percentage": "1"
+            },
+            "Threshold": 200,
+            "Name": "Custom_Shirt_Holiday26",
+            "RequiredCompleted": [],
+            "Rewards": [
+              {
+                "Type": "Cosmetic",
+                "RewardKey": "a7d28e88-32ce-445d-9dd3-bd7a24422ec7"
+              }
+            ],
+            "Kind": "Personal",
+            "Type": "SeasonalEventPoints"
+          }
+        ],
+        "MaxSubmittableScoreOverrides": {
+          "SeasonalEventPoints": 150
+        },
+        "EndDate": "2027-01-05T23:59:59Z",
+        "GlobalScoreKey": "Holiday2026Score",
+        "SeasonalEvent": "Holiday"
+      },
+      "EventRewardMultiplier": 0.0,
+      "HalloweenStageOneTargetScore": 30000000,
+      "PlayStationGameVersion": "0.21.0.1",
+      "ViveportGameVersion": "0.13.0.1",
+      "SeasonalEventTrophyLevelOneThreshold": 800,
+      "SteamGameVersion": "0.21.0.1",
+      "SeasonalEventTrophyLevelThreeThreshold": 3300,
+      "EasterStageOneTargetScore": 5000000,
+      "TwitchDropRewards": {
+        "7147f292-6353-11f1-b0a2-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropWillowCoolCat"
+        },
+        "aa67a6c0-73a9-11f1-b948-0a58a9feac02": {
+          "Type": "Cosmetic",
+          "Reward": "79f189fe-31f6-4d96-bbac-37574ecb4829"
+        },
+        "43240e0f-267b-11f0-b63f-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropChronicleFoil"
+        },
+        "15519d86-87ff-11f0-aa15-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "Anniversary25Foil"
+        },
+        "1d4b9851-87ff-11f0-96b5-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "Anniversary25"
+        },
+        "77490f61-6353-11f1-b0ac-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropWillowCoolCatFoil"
+        },
+        "69643e42-fdbc-11f0-8b22-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropTanglewood"
+        },
+        "6525f3bb-b000-11f0-9afc-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropNellsDiner"
+        },
+        "e1776c70-1c7c-11f1-86e3-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropGalaxiesFoil"
+        },
+        "6d15c35a-87ff-11f0-b9aa-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchCon25"
+        },
+        "681d938a-55a4-11f0-807d-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropChronicle"
+        },
+        "733187a8-fdbc-11f0-8573-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropTanglewoodFoil"
+        },
+        "27bbbf5d-bb26-11f1-ba62-0a58a9feac02": {
+          "Type": "Cosmetic",
+          "Reward": "08bd7174-ba09-40ef-98a3-86f79fae68ea"
+        },
+        "724af606-55a4-11f0-a661-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "AmericanHeart"
+        },
+        "7a912e7f-b000-11f0-bf5e-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropNellsDinerFoil"
+        },
+        "b292812b-f139-11f0-ba1f-0a58a9feac02": {
+          "Type": "Cosmetic",
+          "Reward": "89823ad9-5b0d-40f2-8021-2c8830ed3eba"
+        },
+        "4696cea8-6d46-11f0-9aae-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropGrafton"
+        },
+        "c5f30b9f-e414-11f1-aea8-0a58a9feac02": {
+          "Type": "Cosmetic",
+          "Reward": "bfb01ad4-fcb2-453f-82c5-aad9b552b57e"
+        },
+        "234b8ee1-917a-11f1-b495-0a58a9feac02": {
+          "Type": "Cosmetic",
+          "Reward": "f6e72431-7e6b-44e7-a590-dd14b5d0bc88"
+        },
+        "03a31d4b-43be-11f1-b39b-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "AlanWakeTheSeer"
+        },
+        "a3d62be2-8800-11f0-ae75-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchCon25Foil"
+        },
+        "165fe558-43be-11f1-a34b-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "AlanWakeTheSeerFoil"
+        },
+        "4f25f7cc-6d46-11f0-affb-0a58a9feac02": {
+          "Type": "Badge",
+          "Reward": "TwitchDropGraftonFoil"
+        }
+      },
+      "SeasonalEventFoilBadgeThreshold": 300,
+      "SeasonalEventMapRotation": {
+        "Wednesday": [
+          "WillowStreetHouse",
+          "NellsDiner",
+          "BleasdaleFarmhouse"
+        ],
+        "Monday": [
+          "TanglewoodStreetHouse",
+          "WillowStreetHouse",
+          "BleasdaleFarmhouse"
+        ],
+        "Saturday": [
+          "GraftonFarmhouse",
+          "TanglewoodStreetHouse",
+          "PointHope"
+        ],
+        "Thursday": [
+          "EdgefieldStreetHouse",
+          "GraftonFarmhouse",
+          "PointHope"
+        ],
+        "Tuesday": [
+          "CampWoodwind",
+          "EdgefieldStreetHouse",
+          "PointHope"
+        ],
+        "Friday": [
+          "NellsDiner",
+          "RidgeviewRoadHouse",
+          "BleasdaleFarmhouse"
+        ],
+        "Sunday": [
+          "RidgeviewRoadHouse",
+          "CampWoodwind",
+          "BleasdaleFarmhouse"
+        ]
+      },
+      "HalloweenStageThreeTargetScore": 40000000,
+      "player_information": {},
+      "ChallengeTaskOverride": {
+        "Tasks": [
+          {
+            "DifficultyItemsJson": "{\"equipmentTypes\":[0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7,9,9,9,10,10,10,11,11,11,8,8,8,12,12,12,13,13,13,15,15,15,16,16,16,17,17,17,18,18,18,19,19,19,20,20,20,14],\"tiers\":[0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,2]}",
+            "TaskValuesJson": "{\"type\":29,\"timePeriod\":4,\"badgeToUnlock\":0,\"reward\":5000,\"localisedKey\":\"Weekly_CompleteGhostTypeOnX\",\"localisedKeyOverride\":\"Weekly_CompleteChallengeMode\",\"progressMaxValue\":3,\"specificMap\":\"Sunny Meadows Restricted\",\"difficulty\":{\"instanceID\":3859038}}",
+            "StartTime": "2025-11-11T12:00:00Z",
+            "EndTime": "2025-11-17T00:00:00Z",
+            "DifficultyJson": "{\"difficulty\":5,\"nameKey\":\"Contract_Challenge\",\"descriptionKey\":\"ChallengeNellsDiner\",\"requiredLevel\":0,\"sanityPillRestorationAmount\":30,\"startingSanity\":100,\"sanityDrain\":2.0,\"sprinting\":1,\"flashlights\":true,\"loseItemsOnDeath\":false,\"playerSpeed\":1.0,\"evidenceGiven\":3,\"changingFavouriteRoom\":1,\"interactionAmount\":1,\"eventFrequency\":2,\"huntDuration\":3,\"gracePeriod\":3,\"fingerprintChance\":1.0,\"fingerprintDuration\":120,\"friendlyGhost\":false,\"killsExtendHuntDuration\":0,\"roamingFrequency\":3,\"ghostSpeed\":1.0,\"setupTime\":0,\"selectedWeather\":4,\"amountOfDoorsOpen\":3,\"amountOfHidingPlaces\":2,\"sanityMonitor\":true,\"activityMonitor\":true,\"fuseBoxVisibleOnMap\":true,\"fuseBoxStartPower\":1,\"cursedPossessionsQuantity\":1,\"chosenCursedItems\":[0,0,0,0,0,0,0],\"overrideMultiplier\":1.0,\"actualWeather\":0,\"actualCursedItems\":[],\"itemTiers\":[{\"item\":{\"instanceID\":60724},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60726},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60728},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60730},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60732},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60734},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60736},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60738},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60740},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60742},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60744},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60746},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60748},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60750},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60752},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60754},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60756},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60758},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60760},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60762},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60764},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60766},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60768},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60770},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60772},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60774},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60776},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60778},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60780},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60782},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60784},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60786},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60788},\"amount\":3,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60790},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60792},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60794},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60796},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60798},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60800},\"amount\":3,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60802},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60804},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60806},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60808},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60810},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60812},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60814},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60816},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60818},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60820},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60822},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60824},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60826},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60828},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60830},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60832},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60834},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60836},\"amount\":2,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60838},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60840},\"amount\":0,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60842},\"amount\":4,\"ownerUnityID\":\"\"},{\"item\":{\"instanceID\":60848},\"amount\":2,\"ownerUnityID\":\"\"}],\"mapName\":\"Nell's Diner\",\"nameLocalisedOverrides\":[],\"descriptionLocalisedOverrides\":[\"Open For Business\\n\\nA storm is brewing outside the Diner… But is it really safer inside?\",\"Aberto para negócios\\n\\nUma tempestade está se formando do lado de fora do Diner... Mas será que é realmente mais seguro lá dentro?\",\"Abierto por negocios\\n\\nSe está formando una tormenta fuera del Diner... ¿Pero realmente es más seguro dentro?\",\"Aberto para negócios\\n\\nUma tempestade está a formar-se fora do Diner... Mas será que é realmente mais seguro lá dentro?\",\"Geöffnet für Geschäfte\\n\\nDraußen beim Diner zieht ein Sturm auf... Aber ist es drinnen wirklich sicherer?\",\"Ouvert pour affaires\\n\\nUne tempête se prépare à l’extérieur du Diner... Mais est-ce vraiment plus sûr à l’intérieur ?\",\"Aperto per affari\\n\\nUna tempesta si sta preparando fuori dal Diner... Ma è davvero più sicuro dentro?\",\"Otevřeno pro obchod\\n\\nVenku u Dineru se schyluje k bouři... Ale je uvnitř opravdu bezpečněji?\",\"Otwarte dla biznesu\\n\\nNa zewnątrz Dineru nadciąga burza... Ale czy w środku jest naprawdę bezpieczniej?\",\"Открыто для бизнеса\\n\\nСнаружи у Diner’а собирается буря... Но действительно ли внутри безопаснее?\",\"営業中\\n\\nダイナーの外では嵐が近づいている… でも、本当に中の方が安全なのだろうか？\",\"영업 중\\n\\n다이너 밖에 폭풍이 몰려오고 있다… 하지만 안이 정말 더 안전할까?\",\"İş için açık\\n\\nDiner’ın dışında bir fırtına kopmak üzere... Ama içerisi gerçekten daha mı güvenli?\",\"营业中\\n\\n餐厅外风暴正在酝酿……但里面真的更安全吗？\",\"營業中\\n\\n餐廳外正醞釀著一場風暴……但裡面真的比較安全嗎？\",\"Open voor zaken\\n\\nEr broeit een storm buiten bij de Diner... Maar is het binnen echt veiliger?\",\"Ανοιχτό για δουλειά\\n\\nΜια καταιγίδα ετοιμάζεται έξω από το Diner... Αλλά είναι όντως πιο ασφαλές μέσα;\",\"Åpent for forretning\\n\\nEn storm brygger utenfor Diner’en... Men er det egentlig tryggere inne?\",\"Deschis pentru afaceri\\n\\nO furtună se apropie de Diner... Dar este cu adevărat mai sigur înăuntru?\",\"Öppet för affärer\\n\\nEn storm brygger utanför Diner’n... Men är det verkligen säkrare där inne?\",\"Відкрито для бізнесу\\n\\nБіля Diner’у насувається буря... Але чи справді всередині безпечніше?\",\"Отворено за бизнес\\n\\nНавън при Diner’а се задава буря... Но наистина ли е по-безопасно вътре?\",\"Avoinna liiketoimintaa varten\\n\\nMyrsky on nousemassa Dinerin ulkopuolella... Mutta onko sisällä todella turvallisempaa?\",\"Nyitva az üzlet\\n\\nA Diner külsejében vihar készülődik... De vajon bent tényleg biztonságosabb?\",\"Åben for forretning\\n\\nEn storm brygger udenfor Diner’en... Men er det virkelig mere sikkert indenfor?\",\"مفتوح للأعمال\\n\\nعاصفة تقترب خارج الـ Diner... ولكن هل هو أكثر أمانًا في الداخل فعلاً؟\",\"Obert per negocis\\n\\nUna tempesta s’està formant fora del Diner... Però realment és més segur dins?\",\"Abierto para negocios\\n\\nSe avecina una tormenta afuera del Diner... ¿Pero de verdad es más seguro adentro?\"]}",
+            "Identifier": "a2ac95e8-1106-4e97-af78-9ed15d958180"
+          }
+        ]
+      },
+      "SaveGeneratorVersion": 16,
+      "HalloweenEventEndDate": "1762041599",
+      "XboxGameVersion": "0.21.0.1",
+      "SeasonalEventTrophyLevelTwoThreshold": 1800,
+      "EasterStageTwoTargetScore": 10000000,
+      "HolidayStageOneTargetScore": 30000000,
+      "GhostTypeWeightOverride": {},
+      "HolidayStageTwoTargetScore": 40000000,
+      "EasterEventEndDate": "1776815999",
+      "HolidayEventEndDate": "1767744000"
+    }
+  },
+  "metadata": {
+    "configAssignmentHash": "c03cfe98b24362f19e34eab3d89b0e275cfc288f",
+    "assignmentId": "3c2792f3-c2ce-483a-af27-c5c0e1c3849b",
+    "environmentId": "9c52742a-66b4-48aa-8a08-6baf2035138f"
+  }
+}
