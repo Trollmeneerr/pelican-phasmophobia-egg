@@ -56,7 +56,7 @@ public sealed class PhotonServer(ServerConfig config, ILogger<PhotonServer> log)
         return token;
     }
 
-    /// <summary>Accepts a token from an earlier role, or the server's access key (sent as the Photon app ID).</summary>
+    /// <summary>Accepts a token from an earlier role; a first login is open to anyone (the app ID is ignored).</summary>
     private bool Login(PhotonPeer peer, Operation op)
     {
         if (Gp.AsString(op.Get(221)) is { } token && _tokens.TryGetValue(token, out var entry) && entry.Expires > DateTime.UtcNow)
@@ -65,17 +65,9 @@ public sealed class PhotonServer(ServerConfig config, ILogger<PhotonServer> log)
             return true;
         }
 
-        byte[] given = Encoding.UTF8.GetBytes(Gp.AsString(op.Get(224)) ?? "");
-        if (op.Encrypted && CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(config.AccessKey)))
-        {
-            string userId = Gp.AsString(op.Get(225)) is { Length: > 0 } id ? id : Guid.NewGuid().ToString("N");
-            peer.Session = new Session(userId, Gp.AsString(op.Get(220)) ?? "");
-            return true;
-        }
-
-        log.LogWarning("Rejected login from {Remote}: wrong access key", peer.Remote);
-        peer.Respond(op, code: PhotonError.InvalidAuthentication, message: "Wrong access key");
-        return false;
+        string userId = Gp.AsString(op.Get(225)) is { Length: > 0 } id ? id : Guid.NewGuid().ToString("N");
+        peer.Session = new Session(userId, Gp.AsString(op.Get(220)) ?? "");
+        return true;
     }
 
     private Room? FindRoom(PhotonPeer peer, string? name) =>

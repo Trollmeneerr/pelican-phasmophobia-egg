@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using PhasmoServer;
 using PhasmoServer.Photon;
 using PhasmoServer.Services;
@@ -32,14 +30,9 @@ builder.Services.AddSingleton<IServiceModule, LeaderboardsModule>();
 
 var app = builder.Build();
 var modules = app.Services.GetServices<IServiceModule>().ToDictionary(m => m.Host);
-byte[] accessKey = Encoding.UTF8.GetBytes(config.AccessKey);
-
 // The mod rewrites https://<host>/<path> to https://<this server>/<host>/<path>.
 app.Map("/{host}/{**path}", async (HttpContext http, string host, string? path) =>
 {
-    byte[] given = Encoding.UTF8.GetBytes(http.Request.Headers["X-Private-Key"].ToString());
-    if (!CryptographicOperations.FixedTimeEquals(given, accessKey)) return Results.StatusCode(403);
-
     var call = new ServiceCall(http, http.Request.Method, "/" + path);
     IResult? result = modules.TryGetValue(host, out var module) ? await module.Handle(call) : null;
     if (result != null)
@@ -54,6 +47,6 @@ app.Map("/{host}/{**path}", async (HttpContext http, string host, string? path) 
 RemoteConfigModule.CreateFile();
 app.Services.GetRequiredService<CloudCodeFiles>(); // copies the default answer files into the data folder
 await app.StartAsync();
-app.Logger.LogInformation("Join code: {JoinCode}", config.JoinCode);
+app.Logger.LogInformation("Players connect to: {Address}", config.Address);
 app.Logger.LogInformation("Server ready");
 await app.WaitForShutdownAsync();

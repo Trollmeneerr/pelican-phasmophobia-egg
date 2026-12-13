@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.
-# Runs again on "Reinstall" to update. The access key, certificate, remote-config.json, badges and cloud-code/ stay.
+# Runs again on "Reinstall" to update. The certificate, remote-config.json, badges and cloud-code/ stay.
 set -euo pipefail
 
 REPO="${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}"
@@ -21,4 +21,4 @@ mv "$SRC/out" /mnt/server/app
 cp "$SRC/remote-config.json" /mnt/server/app/remote-config.json
 rm -rf "$SRC"
 
-echo "Installed. The join code is shown in the console after the server starts."
+echo "Installed. The address players enter is shown in the console after the server starts."

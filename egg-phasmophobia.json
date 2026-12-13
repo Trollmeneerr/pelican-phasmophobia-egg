@@ -8,7 +8,7 @@
     "name": "Phasmophobia Private Server",
     "author": "eengamer37@gmail.com",
     "uuid": "6f0c1c1e-5a0d-4b57-9d5c-0f7e5b0a7391",
-    "description": "Private Phasmophobia server for modded play. Uses one TCP port: the primary port. The join code is shown in the console. Installing downloads and builds the server from GitHub; reinstall to update.",
+    "description": "Private Phasmophobia server for modded play. Uses one TCP port: the primary port. Players enter the address shown in the console into the mod; no key or other setup. Installing downloads and builds the server from GitHub; reinstall to update.",
     "tags": [],
     "features": [],
     "docker_images": {
@@ -24,7 +24,7 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!/bin/bash\n# Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.\n# Runs again on \"Reinstall\" to update. The access key, certificate, remote-config.json, badges and cloud-code/ stay.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}\"\nBRANCH=\"${GITHUB_BRANCH:-main}\"\nSRC=/tmp/phasmo-src\n\necho \"Downloading ${REPO} (${BRANCH})\"\nrm -rf \"$SRC\" && mkdir -p \"$SRC\"\ncurl -fsSL \"https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz\" | tar -xz -C \"$SRC\" --strip-components=1\n\necho \"Building the server\"\nexport DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1\ndotnet publish \"$SRC/server/PhasmoServer.csproj\" -c Release -o \"$SRC/out\"\n\nrm -rf /mnt/server/app\nmkdir -p /mnt/server\nmv \"$SRC/out\" /mnt/server/app\ncp \"$SRC/remote-config.json\" /mnt/server/app/remote-config.json\nrm -rf \"$SRC\"\n\necho \"Installed. The join code is shown in the console after the server starts.\"\n",
+            "script": "#!/bin/bash\n# Pelican install script: downloads the server source from GitHub and builds it into /mnt/server/app.\n# Runs again on \"Reinstall\" to update. The certificate, remote-config.json, badges and cloud-code/ stay.\nset -euo pipefail\n\nREPO=\"${GITHUB_REPO:-Trollmeneerr/pelican-phasmophobia-egg}\"\nBRANCH=\"${GITHUB_BRANCH:-main}\"\nSRC=/tmp/phasmo-src\n\necho \"Downloading ${REPO} (${BRANCH})\"\nrm -rf \"$SRC\" && mkdir -p \"$SRC\"\ncurl -fsSL \"https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz\" | tar -xz -C \"$SRC\" --strip-components=1\n\necho \"Building the server\"\nexport DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1\ndotnet publish \"$SRC/server/PhasmoServer.csproj\" -c Release -o \"$SRC/out\"\n\nrm -rf /mnt/server/app\nmkdir -p /mnt/server\nmv \"$SRC/out\" /mnt/server/app\ncp \"$SRC/remote-config.json\" /mnt/server/app/remote-config.json\nrm -rf \"$SRC\"\n\necho \"Installed. The address players enter is shown in the console after the server starts.\"\n",
             "container": "mcr.microsoft.com/dotnet/sdk:10.0",
             "entrypoint": "bash"
         }
@@ -32,7 +32,7 @@
     "variables": [
         {
             "name": "Public address",
-            "description": "The address friends connect to (domain or IP). It goes into the join code.",
+            "description": "The address friends connect to (domain or IP). Shown in the console as the address players enter in the mod.",
             "env_variable": "PUBLIC_ADDRESS",
             "default_value": "",
             "user_viewable": true,
@@ -46,7 +46,7 @@
         },
         {
             "name": "Data folder",
-            "description": "Holds the access key, certificate, remote-config.json, badges and the cloud-code/ answer files.",
+            "description": "Holds the certificate, remote-config.json, badges and the cloud-code/ answer files.",
             "env_variable": "DATA_DIR",
             "default_value": "/home/container",
             "user_viewable": false,

@@ -2,7 +2,7 @@
 
 Deliberately shares no code with the server, so a mistake in the protocol code can't hide itself.
 Needs: pip install cryptography
-Usage: python smoketest.py <host>:<port>/<key>/<fingerprint>
+Usage: python smoketest.py <host>:<port>
 """
 import hashlib
 import http.client
@@ -208,8 +208,8 @@ def to_game(host, reply):
 
 
 def check_photon(host, key):
-    assert Peer(host, "name").login({224: "wrong-key-wrong-key", 220: "test"})[0] == 32767
-    print("ok  wrong access key is refused")
+    assert Peer(host, "name").login({224: "any-app-id", 220: "test"})[0] == 0
+    print("ok  no access key needed: any app ID logs in")
 
     a, b = to_master(host, key, "alice"), to_master(host, key, "bob")
     print("ok  key exchange, encrypted login, name -> master hand-over")
@@ -310,21 +310,19 @@ def check_lobbies(host, key, lobbies=2, players=4, messages=300):
     print(f"ok  {lobbies} lobbies of {players} players at once: all {lobbies * players * (players - 1) * messages} messages arrived, in order")
 
 
-def check_services(host, key, fingerprint):
+def check_services(host):
     ctx = ssl.create_default_context()
     ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
 
-    def request(url, body=None, access=key, token=""):
+    def request(url, body=None, token=""):
         c = http.client.HTTPSConnection(host, PORT, context=ctx, timeout=10)
         c.connect()
-        assert hashlib.sha256(c.sock.getpeercert(True)).hexdigest().upper() == fingerprint
-        c.request("GET" if body is None else "POST", url, None if body is None else json.dumps(body), {"X-Private-Key": access, "Authorization": "Bearer " + token})
+        c.request("GET" if body is None else "POST", url, None if body is None else json.dumps(body), {"Authorization": "Bearer " + token})
         r = c.getresponse()
         text = r.read()
         return r.status, json.loads(text) if text else None
 
     auth = "/player-auth.services.api.unity.com/v1/authentication/"
-    assert request(auth + "anonymous", {}, "nope")[0] == 403
     ticket = (struct.pack("<iQQ", 20, 1, 76561190000000001) + bytes(30)).hex()
     status, first = request(auth + "external-token/steampowered.com", {"token": ticket})
     assert status == 200 and first["user"]["externalIds"][0]["externalId"] == "76561190000000001"
@@ -345,14 +343,14 @@ def check_services(host, key, fingerprint):
     assert event["claimedRewards"] == [] and event["playerHolidayScore"] == 0
     assert isinstance(request(player + "GetPlayerCosmetics", mine)[1]["output"]["items"], list)
     assert request("/unknown.example/anything")[0] == 404
-    print("ok  HTTPS services: pinned certificate, access key, login, config, cloud code, badges, event, cosmetics")
+    print("ok  HTTPS services without a key: login, config, cloud code, badges, event, cosmetics")
 
 
 if __name__ == "__main__":
-    target, access_key, cert = sys.argv[1].split("/")
-    target, PORT = target.split(":")
+    target, PORT = sys.argv[1].split("/")[0].split(":")
     PORT = int(PORT)
-    check_services(target, access_key, cert)
-    check_photon(target, access_key)
-    check_lobbies(target, access_key)
+    app_id = "phasmophobia-app-id"  # the mod sends the game's own app ID; the server ignores it
+    check_services(target)
+    check_photon(target, app_id)
+    check_lobbies(target, app_id)
     print("ALL PASSED")

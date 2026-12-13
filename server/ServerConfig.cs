@@ -4,7 +4,8 @@ using System.Security.Cryptography.X509Certificates;
 namespace PhasmoServer;
 
 /// <summary>
-/// Port, access key and HTTPS certificate. Key and certificate are created on first start and kept in the data folder.
+/// Port and HTTPS certificate. The certificate is created on first start and kept in the data folder. There is no access
+/// key: anyone with the mod and the address can play.
 /// Everything runs on one TCP port: SERVER_PORT (set by Pelican), or 16311.
 /// </summary>
 public sealed class ServerConfig
@@ -12,12 +13,10 @@ public sealed class ServerConfig
     public int Port { get; }
 
     public string DataDir { get; }
-    public string AccessKey { get; }
     public X509Certificate2 Certificate { get; }
-    public string Fingerprint => Certificate.GetCertHashString(HashAlgorithmName.SHA256);
 
-    /// <summary>What players paste into the mod: address:port/key/fingerprint.</summary>
-    public string JoinCode => $"{Text("PUBLIC_ADDRESS") ?? "<address>"}:{Port}/{AccessKey}/{Fingerprint}";
+    /// <summary>What players type into the mod: address:port.</summary>
+    public string Address => $"{Text("PUBLIC_ADDRESS") ?? "<address>"}:{Port}";
 
     public ServerConfig()
     {
@@ -26,11 +25,6 @@ public sealed class ServerConfig
 
         DataDir = Environment.GetEnvironmentVariable("DATA_DIR") ?? "data";
         Directory.CreateDirectory(DataDir);
-
-        string keyFile = Path.Combine(DataDir, "access-key.txt");
-        if (!File.Exists(keyFile)) WritePrivate(keyFile, System.Text.Encoding.ASCII.GetBytes(Guid.NewGuid().ToString()));
-        AccessKey = File.ReadAllText(keyFile).Trim();
-        if (AccessKey.Length < 16) throw new InvalidOperationException($"{keyFile} must hold at least 16 characters");
 
         string certFile = Path.Combine(DataDir, "server.pfx");
         if (!File.Exists(certFile)) WritePrivate(certFile, CreateCertificate());

@@ -12,16 +12,17 @@ not part of this repository.
    players connect to.
 3. The installer downloads this repository and builds the server into `app/` (`install.sh`, in the .NET 10 SDK
    image). The server runs in `ghcr.io/pelican-eggs/yolks:dotnet_10`.
-4. Start it. The join code is in the console after each start. Don't share it with people you don't trust: it holds the
-   access key.
+4. Start it. Players type the address from the console (`Players connect to: <address>:<port>`) into the mod's one
+   setting, **Mod Manager > Settings > Private server**. Nothing else to set up: there is no access key, and the mod
+   accepts the server's own certificate. Anyone with the mod and the address can play.
 
-**Updating:** reinstall the server. Only `app/` is replaced; the access key, certificate, `remote-config.json`,
+**Updating:** reinstall the server. Only `app/` is replaced; the certificate, `remote-config.json`,
 `badges.json`, `badge-unlocks.json` and `cloud-code/` stay. To build a fork, change **Source repository** and **Source branch** in the egg's variables.
 
 ## Files in the server's folder
 
-- `access-key.txt`, `server.pfx`: created on first start. To lock everyone out, delete `access-key.txt` and restart:
-  the join code changes.
+- `server.pfx`: the HTTPS certificate, created on first start. (An `access-key.txt` from an older version is no longer
+  used and can be deleted.)
 - `remote-config.json`: active event, map rotation, Twitch drops and so on. It is read on every request, so edits apply
   at once. The [Phasmophobia Config plugin](https://github.com/Trollmeneerr/pelican-phasmophobia-config) edits it from the
   panel.
@@ -45,7 +46,7 @@ not part of this repository.
 ```
 docker build -t phasmo-server .
 docker run -d -p 16311:16311 -e PUBLIC_ADDRESS=your.domain -v phasmo-data:/data phasmo-server
-docker logs <container> | grep "Join code"
+docker logs <container> | grep "Players connect to"
 ```
 
 ## Development
@@ -54,4 +55,4 @@ docker logs <container> | grep "Join code"
   `cloud-code/` is enough (ship it as a default in `server/Defaults/cloud-code/`); otherwise add an answer to a module
   in `server/Services/Modules.cs`, or write a new `IServiceModule` and register it in `Program.cs`.
 - `docs/client-mod.md`: what the client mod has to do to talk to this server.
-- `smoketest/smoketest.py <join code>`: two-player protocol test.
+- `smoketest/smoketest.py <address>:<port>`: two-player protocol test.
